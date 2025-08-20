@@ -12,5 +12,12 @@
     "status": "todo",
     "createdAt": "2025-08-20T19:50:47.615Z",
     "updatedAt": "2025-08-20T19:50:47.615Z"
+  },
+  {
+    "id": 3,
+    "description": "Wash and iron clothes",
+    "status": "todo",
+    "createdAt": "2025-08-20T19:57:02.848Z",
+    "updatedAt": "2025-08-20T19:57:07.110Z"
   }
 ]
