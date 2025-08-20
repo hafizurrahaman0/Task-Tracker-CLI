@@ -19,5 +19,12 @@
     "status": "todo",
     "createdAt": "2025-08-20T19:57:02.848Z",
     "updatedAt": "2025-08-20T19:57:07.110Z"
+  },
+  {
+    "id": 4,
+    "description": "Finish homework",
+    "status": "done",
+    "createdAt": "2025-08-20T19:58:56.914Z",
+    "updatedAt": "2025-08-20T19:59:17.349Z"
   }
 ]

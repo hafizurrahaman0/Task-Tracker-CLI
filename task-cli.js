@@ -127,5 +127,52 @@ if (command === 'update') {
   process.exit(0);
 }
 
+if (command === 'mark-in-progress') {
+  const id = parseInt(args[1]);
+  if (!id) {
+    console.error("Usage: task-cli mark-in-progress <id>");
+    process.exit(1);
+  }
+
+  const tasks = loadTasks();
+  const task = tasks.find(t => t.id === id);
+
+  if (!task) {
+    console.error(`Task with ID ${id} not found.`);
+    process.exit(1);
+  }
+
+  task.status = "in-progress";
+  task.updatedAt = new Date().toISOString();
+
+  saveTasks(tasks);
+  console.log(`Task ${id} marked as in-progress.`);
+  process.exit(0);
+}
+
+if (command === 'mark-done') {
+  const id = parseInt(args[1]);
+  if (!id) {
+    console.error("Usage: task-cli mark-done <id>");
+    process.exit(1);
+  }
+
+  const tasks = loadTasks();
+  const task = tasks.find(t => t.id === id);
+
+  if (!task) {
+    console.error(`Task with ID ${id} not found.`);
+    process.exit(1);
+  }
+
+  task.status = "done";
+  task.updatedAt = new Date().toISOString();
+
+  saveTasks(tasks);
+  console.log(`Task ${id} marked as done.`);
+  process.exit(0);
+}
+
+
 console.log(`Command "${command}" is not implemented yet. Try: task-cli help`);
 process.exit(0);
