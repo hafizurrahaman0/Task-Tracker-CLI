@@ -195,6 +195,6 @@ if (command === 'delete') {
   process.exit(0);
 }
 
-
-console.log(`Command "${command}" is not implemented yet. Try: task-cli help`);
-process.exit(0);
+console.error(`Unknown command: ${command}`);
+printHelp();
+process.exit(1);
