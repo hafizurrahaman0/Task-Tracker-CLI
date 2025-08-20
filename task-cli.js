@@ -2,6 +2,7 @@
 // task-cli.js (Step 1: skeleton CLI with help only - no features yet)
 
 const path = require('path');
+const { loadTasks, saveTasks } = require('./storage');
 // We'll use this later for storing tasks in the *current working directory*:
 const DATA_FILE = path.join(process.cwd(), 'tasks.json');
 
@@ -33,6 +34,18 @@ if (!command || command === 'help' || command === '--help' || command === '-h') 
   printHelp();
   process.exit(0);
 }
+
+// debug test for storage
+if (command === 'test-storage') {
+  const tasks = loadTasks();
+  console.log("Currently stored tasks:", tasks);
+
+  tasks.push({ id: 1, description: "dummy task" });
+  saveTasks(tasks);
+  console.log("Dummy task saved. Run 'task-cli test-storage' again to see it.");
+  process.exit(0);
+}
+
 
 console.log(`Command "${command}" is not implemented yet. Try: task-cli help`);
 process.exit(0);
