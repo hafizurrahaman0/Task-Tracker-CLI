@@ -46,6 +46,34 @@ if (command === 'test-storage') {
   process.exit(0);
 }
 
+if (command === 'add') {
+  const description = args[1];
+  if (!description) {
+    console.error("Error: missing description. Example: task-cli add \"Buy milk\"");
+    process.exit(1);
+  }
+
+  const tasks = loadTasks();
+
+  // generate id (max id + 1)
+  const nextId = tasks.length > 0 ? Math.max(...tasks.map(t => t.id)) + 1 : 1;
+
+  const now = new Date().toISOString();
+  const newTask = {
+    id: nextId,
+    description,
+    status: "todo",
+    createdAt: now,
+    updatedAt: now
+  };
+
+  tasks.push(newTask);
+  saveTasks(tasks);
+
+  console.log(`Task added successfully (ID: ${newTask.id})`);
+  process.exit(0);
+}
+
 
 console.log(`Command "${command}" is not implemented yet. Try: task-cli help`);
 process.exit(0);
