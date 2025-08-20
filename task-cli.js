@@ -173,6 +173,28 @@ if (command === 'mark-done') {
   process.exit(0);
 }
 
+if (command === 'delete') {
+  const id = parseInt(args[1]);
+  if (!id) {
+    console.error("Usage: task-cli delete <id>");
+    process.exit(1);
+  }
+
+  let tasks = loadTasks();
+  const initialLength = tasks.length;
+
+  tasks = tasks.filter(t => t.id !== id);
+
+  if (tasks.length === initialLength) {
+    console.error(`Task with ID ${id} not found.`);
+    process.exit(1);
+  }
+
+  saveTasks(tasks);
+  console.log(`Task ${id} deleted successfully.`);
+  process.exit(0);
+}
+
 
 console.log(`Command "${command}" is not implemented yet. Try: task-cli help`);
 process.exit(0);
