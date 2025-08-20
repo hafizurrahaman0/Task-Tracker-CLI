@@ -74,6 +74,35 @@ if (command === 'add') {
   process.exit(0);
 }
 
+if (command === 'list') {
+  const filter = args[1]; // optional status filter: todo | done | in-progress
+  const tasks = loadTasks();
+
+  let filtered = tasks;
+  if (filter) {
+    const validStatuses = ["todo", "done", "in-progress"];
+    if (!validStatuses.includes(filter)) {
+      console.error(`Invalid filter "${filter}". Use: todo, done, or in-progress.`);
+      process.exit(1);
+    }
+    filtered = tasks.filter(t => t.status === filter);
+  }
+
+  if (filtered.length === 0) {
+    console.log("No tasks found.");
+    process.exit(0);
+  }
+
+  console.log("\nYour Tasks:");
+  filtered.forEach(task => {
+    console.log(
+      `#${task.id} [${task.status}] ${task.description} (created: ${task.createdAt})`
+    );
+  });
+  process.exit(0);
+}
+
+
 
 console.log(`Command "${command}" is not implemented yet. Try: task-cli help`);
 process.exit(0);
